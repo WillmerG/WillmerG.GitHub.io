@@ -185,7 +185,7 @@ export function Contact({ t, locale }: { t: Content['contact']; locale: Locale }
           {input('phone', t.phone, { type: 'tel', autoComplete: 'tel', maxLength: 25 }, true, t.phoneHint)}
           <div>
             {message.label}
-            <textarea {...message.props} rows={6} maxLength={3000} />
+            <textarea {...message.props} rows={6} maxLength={3000} className={`${control} resize-none`} />
             {message.notes}
           </div>
 
