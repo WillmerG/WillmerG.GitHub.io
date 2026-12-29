@@ -1,29 +1,31 @@
 {
-	"//": "------------------------------------------",
-	"//": " Genral Package.json settings             ",
-	"//": "------------------------------------------",
-	"name"  : "Compilador-pug-sass",
-	"version": "3.1.0",
-	"description": "Compilador de PUG y SASS ",
-	"contributors": [
-		{
-			"name": "Willmer Gonzalez",
-			"email": "willmer2911@gmail.com"
-		}
-	],
-	"devDependencies": {
-		"node-sass"  :"latest",
-		"pug"        :"latest",
-		"npm-run-all":"latest"
-	},
-	"//": "------------------------------------------",
-	"//": "              NPM tasks                   ",
-	"//": " Usage: npm run compile: sass y pug       ",
-	"//": "------------------------------------------",
-	"scripts": {
-		"pug": "pug -w pug/ -P -o .",
-		"pug-o": "pug -w pug/ -P -O pug/opciones.json -o .",
-		"pug-php": "pug -w pug/ -P -E php -o .",
-		"pug-php-o": "pug -w pug/ -P -E php -O pug/opciones.json -o ."
-	}
+  "name": "willmerg-web",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Currículum web de Willmer González",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^6.0.1",
+    "@hcaptcha/react-hcaptcha": "^2.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
 }

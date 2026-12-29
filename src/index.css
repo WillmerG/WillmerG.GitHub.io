@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+
+  /* Colores por función; el tema oscuro solo cambia sus valores. */
+  --color-page: #f7f9f9;
+  --color-field: #ffffff;
+  --color-ink: #12282b;
+  --color-muted: #4c6265;
+  --color-line: #d3dcdc;
+  --color-control: #7a8f91;
+  --color-accent: #0b6163;
+  --color-on-accent: #ffffff;
+  --color-danger: #a62b1f;
+
+  /* La portada es oscura en ambos temas. */
+  --color-hero: #0d3b3e;
+  --color-hero-ink: #f1f7f6;
+  --color-hero-muted: #b9d2d0;
+  --color-hero-accent: #8fe0d2;
+}
+
+@layer base {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-page: #0c1719;
+      --color-field: #132225;
+      --color-ink: #e6eeed;
+      --color-muted: #a1b5b5;
+      --color-line: #263b3e;
+      --color-control: #6b8487;
+      --color-accent: #7fd4c6;
+      --color-on-accent: #0c2325;
+      --color-danger: #ff9d8f;
+    }
+  }
+
+  html {
+    color-scheme: light dark;
+    scroll-padding-top: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .bg-hero :focus-visible {
+    outline-color: var(--color-hero-accent);
+  }
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+}
